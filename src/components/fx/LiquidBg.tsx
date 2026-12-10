@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { useOS } from "@/components/os/OSProvider";
+import { assetPath } from "@/lib/asset-path";
 
 export function LiquidBg() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -82,7 +83,7 @@ export function LiquidBg() {
           isDarkTheme ? "opacity-25" : "opacity-15 invert"
         }`}
       >
-        <source src="/videos/liquid-video.mp4" type="video/mp4" />
+        <source src={assetPath("/videos/liquid-video.mp4")} type="video/mp4" />
       </video>
     </div>
   );

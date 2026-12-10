@@ -11,6 +11,7 @@ import { ThemePrismButton } from "@/components/hud/ThemePrismButton";
 import { LiquidBg } from "@/components/fx/LiquidBg";
 import { GlitchOverlay } from "@/components/fx/GlitchOverlay";
 import { LensSemicircles } from "@/components/hud/CornerBrackets";
+import { assetPath } from "@/lib/asset-path";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -43,19 +44,19 @@ export default function RootLayout({
       <head>
         <link
           rel="preload"
-          href="/media/DGNI_INTRO_final.mp4"
+          href={assetPath("/media/DGNI_INTRO_final.mp4")}
           as="video"
           type="video/mp4"
         />
         <link
           rel="preload"
-          href="/draco/gltf/draco_decoder.wasm"
+          href={assetPath("/draco/gltf/draco_decoder.wasm")}
           as="fetch"
           crossOrigin="anonymous"
         />
         <link
           rel="preload"
-          href="/models/device-13-opt.glb"
+          href={assetPath("/models/device-13-opt.glb")}
           as="fetch"
           crossOrigin="anonymous"
           fetchPriority="high"

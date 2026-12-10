@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { useOS } from "@/components/os/OSProvider";
+import { assetPath } from "@/lib/asset-path";
 
 export function BootOverlay() {
   const { phase, finishBoot } = useOS();
@@ -41,7 +42,7 @@ export function BootOverlay() {
     >
       <video
         ref={videoRef}
-        src="/media/DGNI_INTRO_final.mp4"
+        src={assetPath("/media/DGNI_INTRO_final.mp4")}
         autoPlay
         muted
         playsInline

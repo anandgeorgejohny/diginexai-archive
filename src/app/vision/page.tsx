@@ -5,6 +5,7 @@ import Link from "next/link";
 import { DIGINEX_PLATFORMS, VISION_QUESTIONS } from "@/lib/diginex-data";
 import { TextScramble } from "@/components/fx/TextScramble";
 import { CornerBrackets } from "@/components/hud/CornerBrackets";
+import { assetPath } from "@/lib/asset-path";
 
 export default function VisionPage() {
   const [showInvite, setShowInvite] = useState(true);
@@ -81,7 +82,7 @@ export default function VisionPage() {
           <div className="relative flex h-72 items-center justify-center lg:col-span-4">
             <div className="relative flex h-64 w-64 items-center justify-center overflow-hidden rounded-full border border-white/25 bg-[#0C0C0C] shadow-[0_0_40px_rgba(173,138,255,0.2)]">
               <img
-                src="/media/skyline-planning.png"
+                src={assetPath("/media/skyline-planning.png")}
                 alt="Global career planning by the skyline"
                 className="h-full w-full object-cover"
               />
@@ -152,7 +153,7 @@ export default function VisionPage() {
       {/* Section 3: Manifesto Quote */}
       <section className="relative overflow-hidden border-t border-white/10 px-4 py-24 sm:px-8">
         <img
-          src="/media/skyline-planning.png"
+          src={assetPath("/media/skyline-planning.png")}
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"

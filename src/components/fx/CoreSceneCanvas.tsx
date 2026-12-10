@@ -6,6 +6,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import { SceneId } from "@/components/os/OSProvider";
+import { assetPath } from "@/lib/asset-path";
 
 interface CoreSceneCanvasProps {
   dark?: boolean;
@@ -181,14 +182,14 @@ export function CoreSceneCanvas({
     // Load HDRI + Draco GLB device model without blocking initial render
     let disposed = false;
     const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath("/draco/gltf/");
+    dracoLoader.setDecoderPath(assetPath("/draco/gltf/"));
 
     const gltfLoader = new GLTFLoader();
     gltfLoader.setDRACOLoader(dracoLoader);
 
     const rgbeLoader = new RGBELoader();
     rgbeLoader.load(
-      "/models/baked-hdri-0-512.hdr",
+      assetPath("/models/baked-hdri-0-512.hdr"),
       (texture) => {
         if (disposed) return;
         texture.mapping = THREE.EquirectangularReflectionMapping;
@@ -201,7 +202,7 @@ export function CoreSceneCanvas({
     );
 
     gltfLoader.load(
-      "/models/device-13-opt.glb",
+      assetPath("/models/device-13-opt.glb"),
       (gltf) => {
         if (disposed) return;
         const model = gltf.scene;

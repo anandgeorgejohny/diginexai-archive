@@ -9,6 +9,7 @@ import { TextScramble } from "@/components/fx/TextScramble";
 import { MagneticWrap, TiltCard } from "@/components/fx/MagneticButton";
 import { ModuleId, useAttractDirector } from "@/components/fx/useAttractDirector";
 import { useOS, SceneId } from "@/components/os/OSProvider";
+import { assetPath } from "@/lib/asset-path";
 
 const FOLDERS = [
   {
@@ -135,7 +136,7 @@ export default function HomePage() {
       {/* Mouse-reactive background blob.mp4 */}
       <video
         ref={blobVideoRef}
-        src="/media/blob.mp4"
+        src={assetPath("/media/blob.mp4")}
         loop
         muted
         playsInline
@@ -361,7 +362,7 @@ export default function HomePage() {
                   <div className="mb-5 flex items-center justify-between">
                     <span className="folder-tab flex items-center gap-1.5 bg-current/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.22em]">
                       <img
-                        src="/media/folder-triangle.svg"
+                        src={assetPath("/media/folder-triangle.svg")}
                         alt=""
                         aria-hidden="true"
                         className="h-2.5 w-2.5 opacity-80"
