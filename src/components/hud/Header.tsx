@@ -67,13 +67,9 @@ export function Header() {
             className="flex items-center gap-2 font-sans text-sm font-bold tracking-[0.18em] sm:text-base"
           >
             <img
-              src={assetPath(
-                isDarkTheme
-                  ? "/media/DiginexAI_Brand_Assets/06_primary_logo_white.png"
-                  : "/media/DiginexAI_Brand_Assets/05_primary_logo_graphite.png"
-              )}
+              src={assetPath("/media/LOGO-FINAL.png")}
               alt="DiginexAI"
-              className="h-7 w-auto object-contain sm:h-8"
+              className="h-8 w-auto object-contain sm:h-9"
             />
           </Link>
 

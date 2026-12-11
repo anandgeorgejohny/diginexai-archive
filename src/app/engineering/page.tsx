@@ -9,33 +9,52 @@ export default function EngineeringPage() {
 
   return (
     <div className="mx-auto max-w-[1680px] space-y-20 px-4 pb-24 pt-12 sm:px-8">
-      {/* 1. Hero */}
-      <section className="max-w-4xl">
-        <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#00F2FF]">
-          02 / BUILD ENGINE · CUSTOM AI & SOFTWARE PRODUCT ENGINEERING
-        </div>
-        <h1 className="mt-4 font-sans text-4xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
-          Build the systems your operation cannot buy off the shelf.
-        </h1>
-        <p className="mt-6 text-base leading-relaxed opacity-80 sm:text-lg">
-          From customer portals and vertical SaaS products to AI agents and
-          automated workflows, DiginexAI designs products around how your team
-          actually works. Every system is built with clear rules, human approval
-          points, role-based access, and measurable performance targets.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            href="/assessment?challenge=operational-bottleneck"
-            className="chamfer bg-[#00F2FF] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-black hover:opacity-90"
-          >
-            Map an operational bottleneck ↗
-          </Link>
-          <Link
-            href="/operating-model"
-            className="chamfer border border-current/30 px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] hover:border-current"
-          >
-            Explore Operating Model
-          </Link>
+      {/* 1. Hero with subtle low-opacity background video */}
+      <section className="relative overflow-hidden rounded-3xl border border-current/10 px-6 py-12 sm:px-10 sm:py-16">
+        <video
+          src={assetPath("/videos/gemini_generated_video_0769c1a4.mp4")}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.18] mix-blend-screen"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 85% 85% at 70% 45%, black 35%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 85% 85% at 70% 45%, black 35%, transparent 100%)",
+          }}
+        />
+        <div className="relative z-10 max-w-4xl">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#00F2FF]">
+            02 / BUILD ENGINE · CUSTOM AI & SOFTWARE PRODUCT ENGINEERING
+          </div>
+          <h1 className="mt-4 font-sans text-4xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
+            Build the systems your operation cannot buy off the shelf.
+          </h1>
+          <p className="mt-6 text-base leading-relaxed opacity-85 sm:text-lg">
+            From customer portals and vertical SaaS products to AI agents and
+            automated workflows, DiginexAI designs products around how your team
+            actually works. Every system is built with clear rules, human
+            approval points, role-based access, and measurable performance
+            targets.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/assessment?challenge=operational-bottleneck"
+              className="chamfer bg-[#00F2FF] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-black hover:opacity-90"
+            >
+              Map an operational bottleneck ↗
+            </Link>
+            <Link
+              href="/operating-model"
+              className="chamfer border border-current/30 px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] hover:border-current"
+            >
+              Explore Operating Model
+            </Link>
+          </div>
         </div>
       </section>
 

@@ -8,43 +8,50 @@ export default function GrowthPage() {
 
   return (
     <div className="mx-auto max-w-[1680px] space-y-20 px-4 pb-24 pt-12 sm:px-8">
-      {/* 1. Hero */}
-      <section className="max-w-4xl">
-        <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#AD8AFF]">
-          01 / GROWTH ENGINE · AI-POWERED DIGITAL MARKETING & GROWTH
-        </div>
-        <h1 className="mt-4 font-sans text-4xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
-          Build demand systems that are easier to find, easier to trust, and
-          easier to measure.
-        </h1>
-        <p className="mt-6 text-base leading-relaxed opacity-80 sm:text-lg">
-          Your brand does not need more disconnected campaigns. It needs a
-          growth system where positioning, website experience, search
-          visibility, paid acquisition, content, and attribution reinforce one
-          another. DiginexAI combines human brand judgment with AI-assisted
-          execution to help businesses move from digital noise to measurable
-          momentum.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            href="/assessment?challenge=qualified-demand"
-            className="chamfer bg-[#AD8AFF] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-black hover:opacity-90"
-          >
-            Start a growth assessment ↗
-          </Link>
-          <Link
-            href="/case-studies"
-            className="chamfer border border-current/30 px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] hover:border-current"
-          >
-            View relevant proof
-          </Link>
-        </div>
-        <div className="mt-10 overflow-hidden rounded-2xl border border-current/15">
-          <img
-            src={assetPath("/media/image-gen-5(3).png")}
-            alt="DiginexAI Growth Engine digital architecture"
-            className="max-h-[420px] w-full object-cover"
-          />
+      {/* 1. Hero with subtle low-opacity background image */}
+      <section className="relative overflow-hidden rounded-3xl border border-current/10 px-6 py-12 sm:px-10 sm:py-16">
+        <img
+          src={assetPath("/media/image-gen-5(3).png")}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.14] mix-blend-screen"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 85% 85% at 70% 45%, black 35%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 85% 85% at 70% 45%, black 35%, transparent 100%)",
+          }}
+        />
+        <div className="relative z-10 max-w-4xl">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#AD8AFF]">
+            01 / GROWTH ENGINE · AI-POWERED DIGITAL MARKETING & GROWTH
+          </div>
+          <h1 className="mt-4 font-sans text-4xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
+            Build demand systems that are easier to find, easier to trust, and
+            easier to measure.
+          </h1>
+          <p className="mt-6 text-base leading-relaxed opacity-85 sm:text-lg">
+            Your brand does not need more disconnected campaigns. It needs a
+            growth system where positioning, website experience, search
+            visibility, paid acquisition, content, and attribution reinforce one
+            another. DiginexAI combines human brand judgment with AI-assisted
+            execution to help businesses move from digital noise to measurable
+            momentum.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/assessment?challenge=qualified-demand"
+              className="chamfer bg-[#AD8AFF] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-black hover:opacity-90"
+            >
+              Start a growth assessment ↗
+            </Link>
+            <Link
+              href="/case-studies"
+              className="chamfer border border-current/30 px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] hover:border-current"
+            >
+              View relevant proof
+            </Link>
+          </div>
         </div>
       </section>
 

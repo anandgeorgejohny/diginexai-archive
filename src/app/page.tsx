@@ -107,7 +107,7 @@ export default function HomePage() {
       </div>
 
       {/* SECTION 1: HERO */}
-      <section className="mx-auto max-w-[1680px] px-4 pb-16 pt-8 sm:px-8 sm:pt-12">
+      <section className="mx-auto max-w-[1680px] px-4 pb-12 pt-6 sm:px-8 sm:pt-8">
         <div className="hero-stagger mb-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.2em] opacity-75">
           <span>
             <span className="mr-2 text-[#AD8AFF]">◈</span>
@@ -116,10 +116,10 @@ export default function HomePage() {
           <span>DIGINEXAI // APPLIED AI ARCHITECTURE</span>
         </div>
 
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          {/* Left: Semantic Commercial H1 & Actions */}
-          <div className="hero-stagger flex flex-col justify-between gap-6 lg:col-span-6">
-            <h1 className="hero-shine font-sans text-[clamp(2.5rem,5.4vw,5.4rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+          {/* Left: Semantic Commercial H1 & Summary */}
+          <div className="hero-stagger flex flex-col justify-start gap-5 lg:col-span-6">
+            <h1 className="hero-shine font-sans text-[clamp(2.5rem,5.2vw,5.2rem)] font-semibold leading-[0.98] tracking-[-0.04em]">
               APPLIED AI FOR GROWTH, OPERATIONS, AND TRUST.
             </h1>
 
@@ -131,8 +131,32 @@ export default function HomePage() {
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#AD8AFF]">
               Three execution engines. One connected intelligence layer.
             </p>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+          {/* Right: Dissolving-edge Hero Video + CTAs + Trust Line */}
+          <div className="hero-stagger flex flex-col gap-5 lg:col-span-6">
+            <div
+              className="relative h-[260px] w-full overflow-hidden sm:h-[340px]"
+              style={{
+                maskImage:
+                  "radial-gradient(ellipse 84% 80% at 50% 50%, black 52%, transparent 100%)",
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 84% 80% at 50% 50%, black 52%, transparent 100%)",
+              }}
+            >
+              <video
+                src={assetPath("/videos/gemini_generated_video_fbc0570e.mp4")}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                aria-label="DiginexAI hero showcase video"
+                className="h-full w-full object-cover"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4">
               <MagneticWrap>
                 <Link
                   href="#engines"
@@ -153,14 +177,35 @@ export default function HomePage() {
               </MagneticWrap>
             </div>
 
-            <div className="border-t border-current/15 pt-4 font-mono text-[11px] uppercase tracking-[0.14em] opacity-70">
+            <div className="border-t border-current/15 pt-3.5 font-mono text-[11px] uppercase tracking-[0.14em] opacity-70">
               Human-led strategy · AI-amplified execution · measurable outcomes ·
               governed automation
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Right: Interactive 3D Operating Core */}
-          <div className="hero-stagger glass-panel relative h-[360px] rounded-2xl sm:h-[440px] lg:col-span-6">
+      {/* SECTION 2: THE THREE ENGINES (with 3D Model on Right Side) */}
+      <section
+        id="engines"
+        className="mx-auto max-w-[1680px] border-t border-current/10 px-4 py-20 sm:px-8"
+      >
+        <div className="mb-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#AD8AFF]">
+              COMMERCIAL ARCHITECTURE
+            </div>
+            <h2 className="mt-2 font-sans text-3xl font-semibold tracking-tight sm:text-5xl">
+              THREE ENGINES. ONE OPERATING ADVANTAGE.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed opacity-80">
+              DiginexAI connects brand growth, product engineering, and
+              enterprise intelligence—so your customer experience, internal
+              operations, and governance model do not operate in silos.
+            </p>
+          </div>
+
+          <div className="glass-panel relative h-[320px] rounded-2xl border border-current/15 sm:h-[360px] lg:col-span-6">
             <CornerBrackets />
             <div className="pointer-events-none absolute left-4 top-4 z-10 font-mono text-[10px] uppercase tracking-[0.2em] opacity-70">
               OPERATING_MODEL // {activeScene}
@@ -193,26 +238,6 @@ export default function HomePage() {
             <CoreSceneCanvas dark={isDarkTheme} sceneId={activeScene} />
           </div>
         </div>
-      </section>
-
-      {/* SECTION 2: THE THREE ENGINES */}
-      <section
-        id="engines"
-        className="mx-auto max-w-[1680px] border-t border-current/10 px-4 py-20 sm:px-8"
-      >
-        <div className="mb-12 max-w-3xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#AD8AFF]">
-            COMMERCIAL ARCHITECTURE
-          </div>
-          <h2 className="mt-2 font-sans text-3xl font-semibold tracking-tight sm:text-5xl">
-            THREE ENGINES. ONE OPERATING ADVANTAGE.
-          </h2>
-          <p className="mt-4 text-base leading-relaxed opacity-80">
-            DiginexAI connects brand growth, product engineering, and enterprise
-            intelligence—so your customer experience, internal operations, and
-            governance model do not operate in silos.
-          </p>
-        </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {ENGINES.map((eng) => {
@@ -224,9 +249,9 @@ export default function HomePage() {
                   : "/videos/ROBO_BALL-WHITE_BG.mp4";
             return (
               <TiltCard key={eng.slug}>
-                <article className="glass-panel relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-current/15 p-6 sm:p-8">
+                <article className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#1A1C26]/15 bg-white p-6 text-[#1A1C26] shadow-sm sm:p-8">
                   <div>
-                    <div className="mb-5 overflow-hidden rounded-xl border border-current/10 bg-white">
+                    <div className="mb-5 overflow-hidden rounded-xl bg-white">
                       <video
                         src={assetPath(engineVideo)}
                         autoPlay
@@ -235,7 +260,7 @@ export default function HomePage() {
                         playsInline
                         preload="metadata"
                         aria-label={`${eng.label} visual`}
-                        className="h-44 w-full object-cover"
+                        className="h-48 w-full bg-white object-contain"
                       />
                     </div>
                     <div className="flex items-center justify-between gap-2">
@@ -263,7 +288,7 @@ export default function HomePage() {
                     {eng.promise}
                   </p>
 
-                  <ul className="mt-5 space-y-2 border-t border-current/10 pt-4 text-sm opacity-85">
+                  <ul className="mt-5 space-y-2 border-t border-[#1A1C26]/10 pt-4 text-sm text-[#1A1C26]/85">
                     {eng.capabilities.map((cap) => (
                       <li key={cap} className="flex items-start gap-2">
                         <span style={{ color: eng.accent }}>•</span>
@@ -276,7 +301,7 @@ export default function HomePage() {
                 <div className="mt-8 pt-2">
                   <Link
                     href={eng.href}
-                    className="chamfer inline-flex w-full items-center justify-between border border-current/25 px-4 py-3 font-mono text-xs uppercase tracking-[0.16em] transition hover:border-[#AD8AFF] hover:bg-[#AD8AFF] hover:text-black"
+                    className="chamfer inline-flex w-full items-center justify-between border border-[#1A1C26]/25 px-4 py-3 font-mono text-xs uppercase tracking-[0.16em] text-[#1A1C26] transition hover:border-[#AD8AFF] hover:bg-[#AD8AFF] hover:text-black"
                   >
                     <span>{eng.ctaLabel}</span>
                     <span>↗</span>
@@ -466,12 +491,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 7: FINAL CONVERSION */}
+      {/* SECTION 7: FINAL CONVERSION + 8s GLOWING LOGO LOOP (BGREF matched) */}
       <section className="mx-auto max-w-[1680px] border-t border-current/10 px-4 py-20 sm:px-8">
-        <div className="glass-panel relative flex flex-col justify-between gap-6 rounded-3xl border border-current/15 p-8 sm:p-12 lg:flex-row lg:items-center">
+        <div
+          className="relative grid grid-cols-1 items-center gap-8 overflow-hidden rounded-3xl border border-current/15 bg-cover bg-center p-8 text-[#1A1C26] sm:p-12 lg:grid-cols-12"
+          style={{
+            backgroundImage: `url(${assetPath("/media/BGREF.png")})`,
+          }}
+        >
           <CornerBrackets />
-          <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#AD8AFF]">
+          <div className="lg:col-span-7">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#5B3FD9]">
               READY TO MAP YOUR OPERATING SYSTEM
             </div>
             <h2 className="mt-2 font-sans text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -481,20 +511,41 @@ export default function HomePage() {
               Bring us the growth, workflow, product, or governance challenge
               that matters most. We will help you define a practical next move.
             </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/assessment"
+                className="chamfer bg-[#1A1C26] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-[#AD8AFF] hover:text-black"
+              >
+                Start a Strategic Assessment ↗
+              </Link>
+              <Link
+                href="/contact"
+                className="chamfer border border-[#1A1C26]/30 px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] transition hover:border-[#1A1C26]"
+              >
+                Direct Contact
+              </Link>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/assessment"
-              className="chamfer bg-[#AD8AFF] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-black transition hover:opacity-90"
-            >
-              Start a Strategic Assessment ↗
-            </Link>
-            <Link
-              href="/contact"
-              className="chamfer border border-current/30 px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] transition hover:border-current"
-            >
-              Direct Contact
-            </Link>
+
+          <div
+            className="relative h-56 overflow-hidden sm:h-64 lg:col-span-5"
+            style={{
+              maskImage:
+                "radial-gradient(ellipse 84% 82% at 50% 50%, black 55%, transparent 100%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 84% 82% at 50% 50%, black 55%, transparent 100%)",
+            }}
+          >
+            <video
+              src={assetPath("/videos/logo-glow-loop.mp4")}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              aria-label="DiginexAI glowing logo loop"
+              className="h-full w-full object-contain"
+            />
           </div>
         </div>
       </section>

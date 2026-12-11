@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { assetPath } from "@/lib/asset-path";
 
 export default function TrustPage() {
   return (
@@ -15,6 +16,23 @@ export default function TrustPage() {
           least-privilege access, explicit human approval checkpoints, and
           traceable audit events.
         </p>
+        <div
+          className="mt-8 overflow-hidden rounded-2xl border border-current/15 bg-cover bg-center p-4"
+          style={{
+            backgroundImage: `url(${assetPath("/media/BGREF.png")})`,
+          }}
+        >
+          <video
+            src={assetPath("/videos/logo-glow-loop.mp4")}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            aria-label="DiginexAI glowing logo loop"
+            className="mx-auto h-52 w-full object-contain"
+          />
+        </div>
       </section>
 
       <section className="grid gap-5 sm:grid-cols-2">

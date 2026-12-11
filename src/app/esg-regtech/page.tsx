@@ -17,40 +17,47 @@ export default function EsgRegtechPage() {
 
   return (
     <div className="mx-auto max-w-[1680px] space-y-20 px-4 pb-24 pt-12 sm:px-8">
-      {/* 1. Hero */}
-      <section className="max-w-4xl">
-        <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D4A047]">
-          03 / TRUST ENGINE · ENTERPRISE & ESG REGTECH INTELLIGENCE
-        </div>
-        <h1 className="mt-4 font-sans text-4xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
-          Turn fragmented sustainability and compliance data into decisions
-          that leaders, auditors, and investors can trust.
-        </h1>
-        <p className="mt-6 text-base leading-relaxed opacity-80 sm:text-lg">
-          DiginexAI helps organisations structure ESG reporting, carbon
-          intelligence, supplier risk, human-rights due diligence, and
-          sustainability analytics into governed operational systems.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            href="/assessment?challenge=esg-reporting"
-            className="chamfer bg-[#D4A047] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#071827] hover:bg-[#D8A45B]"
-          >
-            Discuss ESG intelligence ↗
-          </Link>
-          <Link
-            href="/trust"
-            className="chamfer border border-current/30 px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] hover:border-current"
-          >
-            Trust & Governance Standards
-          </Link>
-        </div>
-        <div className="mt-10 overflow-hidden rounded-2xl border border-current/15">
-          <img
-            src={assetPath("/media/image-gen-6(2).png")}
-            alt="DiginexAI ESG and RegTech intelligence visual"
-            className="max-h-[420px] w-full object-cover"
-          />
+      {/* 1. Hero with subtle low-opacity background image */}
+      <section className="relative overflow-hidden rounded-3xl border border-current/10 px-6 py-12 sm:px-10 sm:py-16">
+        <img
+          src={assetPath("/media/image-gen-6(2).png")}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.14] mix-blend-screen"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 85% 85% at 70% 45%, black 35%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 85% 85% at 70% 45%, black 35%, transparent 100%)",
+          }}
+        />
+        <div className="relative z-10 max-w-4xl">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D4A047]">
+            03 / TRUST ENGINE · ENTERPRISE & ESG REGTECH INTELLIGENCE
+          </div>
+          <h1 className="mt-4 font-sans text-4xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
+            Turn fragmented sustainability and compliance data into decisions
+            that leaders, auditors, and investors can trust.
+          </h1>
+          <p className="mt-6 text-base leading-relaxed opacity-85 sm:text-lg">
+            DiginexAI helps organisations structure ESG reporting, carbon
+            intelligence, supplier risk, human-rights due diligence, and
+            sustainability analytics into governed operational systems.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/assessment?challenge=esg-reporting"
+              className="chamfer bg-[#D4A047] px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#071827] hover:bg-[#D8A45B]"
+            >
+              Discuss ESG intelligence ↗
+            </Link>
+            <Link
+              href="/trust"
+              className="chamfer border border-current/30 px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] hover:border-current"
+            >
+              Trust & Governance Standards
+            </Link>
+          </div>
         </div>
       </section>
 

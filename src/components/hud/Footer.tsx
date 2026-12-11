@@ -66,13 +66,9 @@ export function Footer() {
         <div className="mb-10 flex flex-col justify-between gap-4 border-b border-current/10 pb-8 md:flex-row md:items-end">
           <div>
             <img
-              src={assetPath(
-                isDarkTheme
-                  ? "/media/DiginexAI_Brand_Assets/06_primary_logo_white.png"
-                  : "/media/DiginexAI_Brand_Assets/05_primary_logo_graphite.png"
-              )}
+              src={assetPath("/media/LOGO-FINAL.png")}
               alt="DiginexAI"
-              className="h-8 w-auto object-contain"
+              className="h-9 w-auto object-contain"
             />
             <p className="mt-3 max-w-2xl font-sans text-sm opacity-80">
               DiginexAI helps organisations grow the front end, automate the

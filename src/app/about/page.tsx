@@ -16,7 +16,7 @@ export default function AboutPage() {
           operational core, and govern critical decisions through connected
           AI-powered systems.
         </p>
-        <div className="mt-8 overflow-hidden rounded-2xl border border-current/15 bg-white">
+        <div className="mt-8 overflow-hidden rounded-2xl border border-[#1A1C26]/10 bg-white p-4">
           <video
             src={assetPath("/videos/ROBO_DRDOOM-WHITE_BG.mp4")}
             autoPlay
@@ -25,7 +25,7 @@ export default function AboutPage() {
             playsInline
             preload="metadata"
             aria-label="DiginexAI systems visual"
-            className="max-h-[340px] w-full object-contain"
+            className="max-h-[340px] w-full bg-white object-contain"
           />
         </div>
       </section>
