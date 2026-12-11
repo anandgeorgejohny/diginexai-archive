@@ -199,6 +199,8 @@ export default function HomePage() {
           className="hero-stagger glass-panel mt-5 flex max-w-2xl items-center gap-2 rounded-full p-1.5"
         >
           <input
+            id="bottleneck-query"
+            name="bottleneck"
             type="text"
             value={promptInput}
             onChange={(e) => setPromptInput(e.target.value)}

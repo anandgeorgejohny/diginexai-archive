@@ -44,12 +44,6 @@ export default function RootLayout({
       <head>
         <link
           rel="preload"
-          href={assetPath("/media/DGNI_INTRO_final.mp4")}
-          as="video"
-          type="video/mp4"
-        />
-        <link
-          rel="preload"
           href={assetPath("/draco/gltf/draco_decoder.wasm")}
           as="fetch"
           crossOrigin="anonymous"

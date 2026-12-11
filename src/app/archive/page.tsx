@@ -83,6 +83,8 @@ export default function ArchivePage() {
                 <input
                   key={idx}
                   id={`passkey-box-${idx}`}
+                  name={`passkey-${idx}`}
+                  autoComplete="one-time-code"
                   type="text"
                   inputMode="text"
                   maxLength={1}
