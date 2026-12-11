@@ -7,11 +7,16 @@ import { useOS } from "@/components/os/OSProvider";
 import { X, RotateCcw } from "lucide-react";
 
 const DRAWER_LINKS = [
-  { href: "/", code: "00", label: "PORTAL // HOME", sub: "3D Core & Dossier Overview" },
-  { href: "/vision", code: "A/1", label: "WHY NOW // VISION", sub: "The Last Fragmented Generation" },
-  { href: "/ecosystem", code: "B/2", label: "SIX PLATFORMS", sub: "OneStudio, Shield, Assist, Flow, Ethera, Synapse" },
-  { href: "/archive", code: "09", label: "ARCHIVE_09 // MEMORIES", sub: "Passkey Gate & Local Biometric Camera" },
-  { href: "/deploy", code: "C/3", label: "DEPLOY CORE", sub: "Schedule Demo & Enterprise Onboarding" },
+  { href: "/", code: "00", label: "HOME", sub: "Applied AI for growth, operations, and trust" },
+  { href: "/growth", code: "01", label: "GROWTH ENGINE", sub: "AI-Powered Digital Marketing & Growth" },
+  { href: "/engineering", code: "02", label: "AI & SOFTWARE ENGINEERING", sub: "Custom Products, Portals & Workflow Automation" },
+  { href: "/esg-regtech", code: "03", label: "ESG & REGTECH INTELLIGENCE", sub: "Traceable Sustainability & Risk Workflows" },
+  { href: "/operating-model", code: "04", label: "OPERATING MODEL", sub: "OneStudio, Shield, Assist, Flow, Ethera, Synapse" },
+  { href: "/case-studies", code: "05", label: "CASE STUDIES", sub: "Evidence and illustrative engagement patterns" },
+  { href: "/industries", code: "06", label: "INDUSTRY PLAYBOOKS", sub: "Commerce, Hospitality, Real Estate, B2B" },
+  { href: "/archive", code: "07", label: "ARCHIVE INTELLIGENCE", sub: "Research hub, dossiers & role-aware briefs" },
+  { href: "/about", code: "08", label: "ABOUT & TRUST", sub: "How we work, governance & security" },
+  { href: "/assessment", code: "09", label: "STRATEGIC ASSESSMENT", sub: "Map your bottleneck to a starting point" },
 ];
 
 export function SiteDrawer() {
@@ -30,7 +35,6 @@ export function SiteDrawer() {
     }
   }, [drawerOpen]);
 
-  // Light-dismiss fallback for browsers without closedby="any"
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -67,28 +71,28 @@ export function SiteDrawer() {
       onClose={() => setDrawerOpen(false)}
       className="m-0 ml-auto h-full max-h-none w-full max-w-md border-l border-white/15 bg-[#0C0C0C] p-0 text-white shadow-2xl"
     >
-      <div className="flex h-full flex-col justify-between p-6 sm:p-8">
+      <div className="flex h-full flex-col justify-between overflow-y-auto p-6 sm:p-8">
         <div>
-          <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-4">
+          <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#AD8AFF]">
-                DIGINEXAI // SITE INDEX
+                DIGINEXAI // DIRECTORY
               </p>
               <h1 id="drawer-title" className="font-sans text-lg font-bold tracking-tight">
-                CHAPTER DIRECTORY
+                NAVIGATION & ENGINES
               </h1>
             </div>
             <button
               type="button"
               onClick={() => setDrawerOpen(false)}
-              aria-label="Close navigation drawer"
+              aria-label="Close navigation menu"
               className="chamfer-sm border border-white/20 p-2 text-white/80 transition-colors hover:border-[#AD8AFF] hover:text-[#AD8AFF]"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          <nav aria-label="Full site directory" className="flex flex-col gap-3">
+          <nav aria-label="Full site directory" className="flex flex-col gap-2.5">
             {DRAWER_LINKS.map((item) => {
               const active = pathname === item.href;
               return (
@@ -96,17 +100,17 @@ export function SiteDrawer() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setDrawerOpen(false)}
-                  className={`chamfer group flex items-start justify-between border p-4 transition-all ${
+                  className={`chamfer group flex items-start justify-between border p-3.5 transition-all ${
                     active
                       ? "border-[#AD8AFF] bg-[#AD8AFF]/10"
                       : "border-white/10 bg-white/[0.02] hover:border-white/35"
                   }`}
                 >
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#AD8AFF]">
-                      SECTION {item.code}
+                    <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#AD8AFF]">
+                      {item.code}
                     </div>
-                    <div className="mt-1 font-sans text-base font-semibold tracking-tight text-white">
+                    <div className="mt-0.5 font-sans text-sm font-semibold tracking-tight text-white">
                       {item.label}
                     </div>
                     <div className="mt-0.5 font-mono text-[11px] text-white/55">
@@ -122,18 +126,29 @@ export function SiteDrawer() {
           </nav>
         </div>
 
-        <div className="border-t border-white/10 pt-5">
+        <div className="mt-6 space-y-3 border-t border-white/10 pt-5">
+          <div className="flex flex-wrap gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white/60">
+            <Link href="/trust" onClick={() => setDrawerOpen(false)} className="hover:text-[#AD8AFF]">
+              Trust & Security
+            </Link>
+            <Link href="/privacy" onClick={() => setDrawerOpen(false)} className="hover:text-[#AD8AFF]">
+              Privacy
+            </Link>
+            <Link href="/terms" onClick={() => setDrawerOpen(false)} className="hover:text-[#AD8AFF]">
+              Terms
+            </Link>
+            <Link href="/accessibility" onClick={() => setDrawerOpen(false)} className="hover:text-[#AD8AFF]">
+              Accessibility
+            </Link>
+          </div>
           <button
             type="button"
             onClick={rebootOS}
-            className="chamfer-sm flex w-full items-center justify-center gap-2 border border-white/20 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white/80 transition-colors hover:border-[#FF9900] hover:text-[#FF9900]"
+            className="chamfer-sm flex w-full items-center justify-center gap-2 border border-white/20 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white/80 transition-colors hover:border-[#D4A047] hover:text-[#D4A047]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            REBOOT DIGINEX OS
+            REPLAY INTRO VIDEO
           </button>
-          <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
-            PASSKEY HINT FOR ARCHIVE_09: MEMORY
-          </p>
         </div>
       </div>
     </dialog>

@@ -35,7 +35,15 @@ interface OSContextValue {
 
 const OSContext = createContext<OSContextValue | null>(null);
 
-const DARK_ROUTES = ["/vision", "/ecosystem", "/deploy"];
+const DARK_ROUTES = [
+  "/growth",
+  "/engineering",
+  "/esg-regtech",
+  "/operating-model",
+  "/deploy",
+  "/vision",
+  "/ecosystem",
+];
 const TARGET_AMBIENT_GAIN = 0.16;
 
 export function OSProvider({ children }: { children: React.ReactNode }) {

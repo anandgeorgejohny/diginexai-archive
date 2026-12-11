@@ -1,206 +1,129 @@
 "use client";
 
-import React, { useState } from "react";
-import { ARCHIVE_STAGES } from "@/lib/diginex-data";
-import { WebcamTerminal } from "@/components/archive/WebcamTerminal";
-import { CharacterSession } from "@/components/archive/CharacterSession";
-import { TextScramble } from "@/components/fx/TextScramble";
-import { CornerBrackets } from "@/components/hud/CornerBrackets";
+import React, { useMemo, useState } from "react";
+import Link from "next/link";
+import {
+  ARCHIVE_CATEGORIES,
+  RESEARCH_ARTICLES,
+} from "@/lib/diginex-data";
 
-const VALID_PASSKEYS = ["MEMORY", "FUSION"];
+export default function ArchiveHubPage() {
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [search, setSearch] = useState("");
 
-export default function ArchivePage() {
-  const [digits, setDigits] = useState<string[]>(["", "", "", "", "", ""]);
-  const [unlocked, setUnlocked] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [cameraOpen, setCameraOpen] = useState(false);
-
-  const handleDigitChange = (idx: number, val: string) => {
-    const clean = val.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(-1);
-    const next = [...digits];
-    next[idx] = clean;
-    setDigits(next);
-    setErrorMsg(null);
-
-    if (clean && idx < 5) {
-      const nextInput = document.getElementById(`passkey-box-${idx + 1}`);
-      nextInput?.focus();
-    }
-
-    const joined = next.join("");
-    if (joined.length === 6) {
-      if (VALID_PASSKEYS.includes(joined)) {
-        setUnlocked(true);
-      } else {
-        setErrorMsg("INVALID PASSKEY // HINT: MEMORY OR FUSION");
-      }
-    }
-  };
-
-  const handleQuickFill = () => {
-    setDigits(["M", "E", "M", "O", "R", "Y"]);
-    setErrorMsg(null);
-    setUnlocked(true);
-  };
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return RESEARCH_ARTICLES.filter((art) => {
+      const catMatch =
+        selectedCategory === "All" || art.category === selectedCategory;
+      const textMatch =
+        !q ||
+        art.title.toLowerCase().includes(q) ||
+        art.subtitle.toLowerCase().includes(q) ||
+        art.category.toLowerCase().includes(q);
+      return catMatch && textMatch;
+    });
+  }, [selectedCategory, search]);
 
   return (
-    <div className="mx-auto max-w-[1680px] px-4 pb-20 pt-12 sm:px-8">
-      {/* Top Telemetry Row */}
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.22em] opacity-70">
-        <span>
-          <span className="mr-2 text-[#AD8AFF]">◈</span>
-          ARCHIVE_09 // MEMORIES & BIOMETRIC OS
-        </span>
-        <span>CONNECTED: 1, ENGINE: WEBGL2 / CANVAS, 60 FPS</span>
-      </div>
+    <div className="mx-auto max-w-[1680px] space-y-12 px-4 pb-24 pt-12 sm:px-8">
+      {/* Header */}
+      <section className="max-w-3xl">
+        <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#AD8AFF]">
+          RESEARCH & AUTHORITY HUB
+        </div>
+        <h1 className="mt-3 font-sans text-4xl font-semibold tracking-tight sm:text-6xl">
+          Archive Intelligence
+        </h1>
+        <p className="mt-4 text-base leading-relaxed opacity-80 sm:text-lg">
+          Practical research for teams building smarter, safer, and more
+          measurable systems across growth, engineering, and ESG intelligence.
+        </p>
+      </section>
 
-      {!unlocked ? (
-        /* PASSKEY GATE */
-        <section className="mx-auto flex min-h-[65vh] max-w-2xl flex-col items-center justify-center text-center">
-          <div className="relative flex w-full flex-col items-center border border-current/20 bg-[var(--c-surface-card)] p-8 backdrop-blur-md sm:p-12">
-            <CornerBrackets />
-
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-[#AD8AFF]/60 font-mono text-lg text-[#AD8AFF]">
-              ◈
-            </div>
-
-            <div className="font-mono text-[11px] uppercase tracking-[0.24em] opacity-60">
-              LOG 987 ZX _ // RESTRICTED CLEARANCE
-            </div>
-
-            <h1 className="mt-3 font-sans text-3xl font-semibold tracking-tight sm:text-5xl">
-              <TextScramble text="ENTER PASSKEY" triggerOnView={false} />
-            </h1>
-
-            <p className="mt-3 max-w-md font-mono text-xs opacity-70">
-              Input the 6-character onboarding passkey from US to unlock the
-              four-stage DiginexAI workspace.
-            </p>
-
-            {/* 6-character OTP-style passkey inputs */}
-            <div className="mt-8 flex items-center gap-2 sm:gap-3">
-              {digits.map((ch, idx) => (
-                <input
-                  key={idx}
-                  id={`passkey-box-${idx}`}
-                  name={`passkey-${idx}`}
-                  autoComplete="one-time-code"
-                  type="text"
-                  inputMode="text"
-                  maxLength={1}
-                  value={ch}
-                  aria-label={`Passkey character ${idx + 1}`}
-                  onChange={(e) => handleDigitChange(idx, e.target.value)}
-                  className="chamfer-sm h-12 w-10 border border-current/30 bg-white/60 text-center font-mono text-lg font-bold uppercase text-[#343849] focus:border-[#AD8AFF] focus:outline-none sm:h-14 sm:w-12"
-                />
-              ))}
-            </div>
-
-            {errorMsg && (
-              <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#FF9900]">
-                {errorMsg}
-              </p>
-            )}
-
-            <button
-              type="button"
-              onClick={handleQuickFill}
-              className="mt-7 font-mono text-[11px] uppercase tracking-[0.2em] text-[#AD8AFF] underline underline-offset-4 hover:opacity-80"
-            >
-              AUTO-FILL PASSKEY (MEMORY)
-            </button>
+      {/* Search & Category FilterBar */}
+      <section className="glass-panel space-y-5 rounded-2xl border border-current/15 p-5 sm:p-6">
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex-1">
+            <label htmlFor="archive-search" className="sr-only">
+              Search research dossiers
+            </label>
+            <input
+              id="archive-search"
+              name="search"
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search dossiers by topic, workflow, or keyword..."
+              className="w-full max-w-md border border-current/25 bg-[var(--c-surface-bg)] px-4 py-2.5 text-sm focus:border-[#AD8AFF] focus:outline-none"
+            />
           </div>
-        </section>
+          <div
+            aria-live="polite"
+            className="font-mono text-xs uppercase tracking-[0.16em] opacity-75"
+          >
+            Showing {filtered.length} of {RESEARCH_ARTICLES.length} dossiers
+          </div>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {["All", ...ARCHIVE_CATEGORIES].map((cat) => {
+            const active = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`chamfer-sm border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition ${
+                  active
+                    ? "border-[#AD8AFF] bg-[#AD8AFF] font-semibold text-black"
+                    : "border-current/20 opacity-75 hover:border-current/50 hover:opacity-100"
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Dossier Grid */}
+      {filtered.length === 0 ? (
+        <div className="border border-current/15 p-10 text-center">
+          <p className="text-sm opacity-75">
+            No dossiers matched your filter. Try clearing your search or
+            selecting &ldquo;All&rdquo;.
+          </p>
+        </div>
       ) : (
-        /* UNLOCKED 4-STAGE DOSSIER + WEBCAM TERMINAL */
-        <section>
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#AD8AFF]">
-                CLEARANCE GRANTED // PASSKEY VERIFIED
-              </div>
-              <h1 className="mt-2 font-sans text-3xl font-semibold tracking-tight sm:text-5xl">
-                <TextScramble text="DIGINEXAI ONBOARDING ARCHIVE" triggerOnView={false} />
-              </h1>
-            </div>
-            <button
-              type="button"
-              onClick={() => setCameraOpen((v) => !v)}
-              className="chamfer bg-[#AD8AFF] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-black hover:opacity-90"
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((art) => (
+            <Link
+              key={art.slug}
+              href={`/archive/${art.slug}`}
+              className="group flex flex-col justify-between border border-current/15 bg-[var(--c-surface-card)] p-6 transition hover:border-[#AD8AFF]"
             >
-              {cameraOpen ? "HIDE BIOMETRIC TERMINAL" : "LAUNCH BIOMETRIC TERMINAL"}
-            </button>
-          </div>
-
-          {cameraOpen && (
-            <div className="mb-10">
-              <WebcamTerminal onClose={() => setCameraOpen(false)} />
-            </div>
-          )}
-
-          <CharacterSession onLaunchCamera={() => setCameraOpen(true)} />
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {ARCHIVE_STAGES.map((st) => {
-              const isInProgress = st.status === "IN PROGRESS";
-              return (
-                <div
-                  key={st.stage}
-                  className={`relative flex flex-col justify-between border p-6 backdrop-blur-md ${
-                    isInProgress
-                      ? "border-[#AD8AFF] bg-[#AD8AFF]/10"
-                      : "border-current/15 bg-[var(--c-surface-card)]"
-                  }`}
-                >
-                  <CornerBrackets />
-                  <div>
-                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.2em]">
-                      <span className="folder-tab bg-current/10 px-3 py-1">
-                        {st.stage} // {st.date}
-                      </span>
-                      <span
-                        className={`chamfer-sm px-2.5 py-1 font-semibold ${
-                          st.status === "COMPLETED"
-                            ? "bg-[#00D4AA]/20 text-[#008f73]"
-                            : st.status === "IN PROGRESS"
-                            ? "bg-[#AD8AFF] text-black"
-                            : "bg-current/10 opacity-60"
-                        }`}
-                      >
-                        {st.status}
-                      </span>
-                    </div>
-
-                    <h2 className="mt-5 font-sans text-2xl font-semibold tracking-tight">
-                      {st.title}
-                    </h2>
-                    <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] opacity-60">
-                      {st.lead}
-                    </div>
-                    <p className="mt-4 font-mono text-xs leading-relaxed opacity-80">
-                      {st.summary}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-current/10 pt-4 font-mono text-[10px] uppercase tracking-[0.2em]">
-                    <span className="opacity-55">{st.code}</span>
-                    {isInProgress ? (
-                      <button
-                        type="button"
-                        onClick={() => setCameraOpen(true)}
-                        className="chamfer-sm bg-[#AD8AFF] px-4 py-1.5 font-semibold text-black hover:opacity-90"
-                      >
-                        PROCEED ↗
-                      </button>
-                    ) : (
-                      <span className="opacity-45">{st.status}</span>
-                    )}
-                  </div>
+              <div>
+                <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#AD8AFF]">
+                  <span>{art.category}</span>
+                  <span>{art.readTime}</span>
                 </div>
-              );
-            })}
-          </div>
-        </section>
+                <h2 className="mt-3 font-sans text-xl font-semibold tracking-tight group-hover:text-[#AD8AFF]">
+                  {art.title}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed opacity-75">
+                  {art.subtitle}
+                </p>
+              </div>
+              <div className="mt-6 flex items-center justify-between border-t border-current/10 pt-4 font-mono text-[10px] uppercase tracking-[0.16em] opacity-65">
+                <span>
+                  {art.author} · {art.updatedAt}
+                </span>
+                <span className="group-hover:text-[#AD8AFF]">READ ↗</span>
+              </div>
+            </Link>
+          ))}
+        </div>
       )}
     </div>
   );

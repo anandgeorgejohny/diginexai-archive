@@ -7,16 +7,19 @@ import { useOS } from "@/components/os/OSProvider";
 import { HeaderCompass } from "./HeaderCompass";
 
 const NAV_ITEMS = [
-  { href: "/vision", label: "VISION" },
-  { href: "/ecosystem", label: "ECOSYSTEM" },
-  { href: "/archive", label: "ARCHIVE_09" },
+  { href: "/growth", label: "Growth Engine" },
+  { href: "/engineering", label: "Engineering" },
+  { href: "/esg-regtech", label: "ESG & RegTech" },
+  { href: "/case-studies", label: "Case Studies" },
+  { href: "/archive", label: "Archive" },
+  { href: "/about", label: "About" },
 ];
 
 export function Header() {
   const pathname = usePathname();
-  const { isMuted, audioUnlocked, toggleMute, setDrawerOpen, rebootOS } =
-    useOS();
+  const { isMuted, audioUnlocked, toggleMute, setDrawerOpen, rebootOS } = useOS();
   const eqCanvasRef = useRef<HTMLCanvasElement>(null);
+
   const audioActive = !isMuted && audioUnlocked;
 
   useEffect(() => {
@@ -48,16 +51,16 @@ export function Header() {
   }, [audioActive]);
 
   return (
-    <header className="fixed left-0 right-0 top-0 z-30 border-b border-current/10 bg-[var(--c-surface-bg)]/80 backdrop-blur-md transition-colors duration-300">
+    <header className="fixed left-0 right-0 top-0 z-30 border-b border-current/10 bg-[var(--c-surface-bg)]/85 backdrop-blur-md transition-colors duration-300">
       {/* Scroll progress bar */}
       <div
         aria-hidden="true"
         className="scroll-progress-bar absolute bottom-0 left-0 h-[2px] w-full bg-[#AD8AFF]"
       />
 
-      <div className="mx-auto flex h-16 max-w-[1680px] items-center justify-between px-4 sm:px-8">
-        {/* Left: Brand + Mute/Equalizer */}
-        <div className="flex items-center gap-4 sm:gap-6">
+      <div className="mx-auto flex h-16 max-w-[1680px] items-center justify-between gap-3 px-4 sm:px-8">
+        {/* Left: Brand + Audio */}
+        <div className="flex items-center gap-3 sm:gap-5">
           <Link
             href="/"
             className="flex items-center gap-2 font-sans text-sm font-bold tracking-[0.18em] sm:text-base"
@@ -98,20 +101,20 @@ export function Header() {
               height={12}
               aria-hidden="true"
             />
-            <span>
-              {isMuted ? "MUTED" : "AUDIO ON"}
-            </span>
+            <span>{isMuted ? "MUTED" : "AUDIO ON"}</span>
           </button>
         </div>
 
-        {/* Center: Telemetry Compass */}
-        <HeaderCompass />
+        {/* Center: Telemetry Compass (only on xl+ so nav fits cleanly) */}
+        <div className="hidden 2xl:block">
+          <HeaderCompass />
+        </div>
 
-        {/* Right: Chapter Nav + Deploy CTA + Drawer */}
-        <div className="flex items-center gap-3 sm:gap-5">
+        {/* Right: Recommended 3-Engine Nav + Assessment CTA + Drawer */}
+        <div className="flex items-center gap-2 sm:gap-3">
           <nav
-            aria-label="Primary sections"
-            className="hidden items-center gap-1 lg:flex"
+            aria-label="Primary navigation"
+            className="hidden items-center gap-1 xl:flex"
           >
             {NAV_ITEMS.map((item) => {
               const active = pathname === item.href;
@@ -119,10 +122,10 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`chamfer-sm px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] transition-all ${
+                  className={`chamfer-sm whitespace-nowrap px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-all ${
                     active
                       ? "bg-[#AD8AFF]/20 text-[#AD8AFF] ring-1 ring-[#AD8AFF]/50"
-                      : "opacity-70 hover:bg-current/5 hover:opacity-100"
+                      : "opacity-75 hover:bg-current/5 hover:opacity-100"
                   }`}
                 >
                   {item.label}
@@ -132,17 +135,17 @@ export function Header() {
           </nav>
 
           <Link
-            href="/deploy"
-            className="chamfer hidden bg-[var(--c-surface-ink)] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--c-surface-bg)] transition-colors hover:bg-[#AD8AFF] hover:text-[#000000] sm:inline-flex"
+            href="/assessment"
+            className="chamfer hidden whitespace-nowrap bg-[var(--c-surface-ink)] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--c-surface-bg)] transition-colors hover:bg-[#AD8AFF] hover:text-[#000000] sm:inline-flex"
           >
-            DEPLOY CORE
+            Start a Strategic Assessment
           </Link>
 
           <button
             type="button"
             onClick={rebootOS}
-            aria-label="Replay interactive boot sequence"
-            className="hidden border border-current/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] opacity-75 transition-colors hover:border-[#AD8AFF] hover:text-[#AD8AFF] hover:opacity-100 sm:inline-flex"
+            aria-label="Replay intro video"
+            className="hidden border border-current/15 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] opacity-70 transition-colors hover:border-[#AD8AFF] hover:text-[#AD8AFF] hover:opacity-100 md:inline-flex"
           >
             REBOOT
           </button>
@@ -150,10 +153,10 @@ export function Header() {
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            aria-label="Open index navigation"
-            className="chamfer-sm flex items-center gap-2 border border-current/25 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors hover:border-[#FF9900] hover:text-[#FF9900]"
+            aria-label="Open navigation menu"
+            className="chamfer-sm flex items-center gap-2 border border-current/25 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors hover:border-[#D4A047] hover:text-[#D4A047]"
           >
-            <span>INDEX</span>
+            <span>MENU</span>
             <span className="text-[9px] text-[#AD8AFF]">◈</span>
           </button>
         </div>

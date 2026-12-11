@@ -26,9 +26,9 @@ const robotoMono = Roboto_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DIGINEXAI // Archive Terminal V2030",
+  title: "DiginexAI — Applied AI for Growth, Operations, and Trust",
   description:
-    "Six specialized AI platforms unified into one operating mind. Explore the DiginexAI archive, chapters, and local biometric terminal.",
+    "DiginexAI helps organisations grow the front end, automate the operational core, and govern critical decisions through connected AI-powered systems.",
 };
 
 export default function RootLayout({
@@ -57,6 +57,12 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-[#AD8AFF] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-black"
+        >
+          Skip to main content
+        </a>
         <OSProvider>
           <BootOverlay />
           <LiquidBg />
@@ -84,7 +90,7 @@ export default function RootLayout({
           <ThemePrismButton />
           <SiteDrawer />
           <FpsOverlay />
-          <main className="relative z-20 min-h-screen pt-16">{children}</main>
+          <main id="main-content" className="relative z-20 min-h-screen pt-16">{children}</main>
           <Footer />
         </OSProvider>
       </body>
