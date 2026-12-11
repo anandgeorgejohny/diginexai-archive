@@ -171,12 +171,21 @@ export function BootOverlay() {
         type="button"
         onClick={toggleVideoAudio}
         aria-label={videoMuted ? "Enable intro audio" : "Mute intro audio"}
-        className={`chamfer-sm absolute bottom-6 left-6 z-10 flex items-center gap-2 border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] backdrop-blur-md transition ${
+        className={`chamfer-sm absolute bottom-6 left-6 z-10 flex items-center gap-2 border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] backdrop-blur-md transition-all ${
           videoMuted
-            ? "animate-pulse border-[#AD8AFF] bg-[#AD8AFF]/20 text-white hover:bg-[#AD8AFF] hover:text-black"
+            ? "border-[#AD8AFF]/80 bg-[#AD8AFF]/15 text-white shadow-[0_0_20px_rgba(173,138,255,0.35)] hover:bg-[#AD8AFF] hover:text-black"
             : "border-white/25 bg-black/65 text-white/85 hover:border-[#AD8AFF] hover:text-[#AD8AFF]"
         }`}
       >
+        {videoMuted && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-1 -top-1 flex h-2.5 w-2.5"
+          >
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#AD8AFF] opacity-75" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#AD8AFF]" />
+          </span>
+        )}
         {videoMuted ? (
           <VolumeX className="h-3.5 w-3.5 text-[#AD8AFF]" />
         ) : (

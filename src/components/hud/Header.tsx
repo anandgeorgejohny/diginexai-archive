@@ -77,12 +77,21 @@ export function Header() {
                   ? "Enable ambient audio"
                   : "Unmute ambient audio"
             }
-            className={`flex items-center gap-2 rounded-none border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors hover:border-[#AD8AFF] hover:text-[#AD8AFF] ${
+            className={`relative flex items-center gap-2 rounded-none border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] transition-all hover:border-[#AD8AFF] hover:text-[#AD8AFF] ${
               !isMuted && !audioUnlocked
-                ? "border-[#AD8AFF]/70 text-[#AD8AFF]"
+                ? "border-[#AD8AFF]/70 text-[#AD8AFF] shadow-[0_0_14px_rgba(173,138,255,0.28)]"
                 : "border-current/15"
             }`}
           >
+            {!isMuted && !audioUnlocked && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-1 -top-1 flex h-2 w-2"
+              >
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#AD8AFF] opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#AD8AFF]" />
+              </span>
+            )}
             <canvas
               ref={eqCanvasRef}
               width={22}
