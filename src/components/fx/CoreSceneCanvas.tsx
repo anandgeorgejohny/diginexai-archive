@@ -49,7 +49,7 @@ export function CoreSceneCanvas({
     camera.position.set(0, pedestal ? 0.5 : 0, 5.2);
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.1;
@@ -246,9 +246,21 @@ export function CoreSceneCanvas({
     window.addEventListener("resize", onResize);
 
     let raf = 0;
+    let isVisible = true;
     const clock = new THREE.Clock();
 
+    const visObs = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+      },
+      { rootMargin: "150px" }
+    );
+    visObs.observe(container);
+
     const animate = () => {
+      raf = requestAnimationFrame(animate);
+      if (!isVisible) return;
+
       const t = clock.getElapsedTime();
       const active = sceneIdRef.current;
       const px = pointerRef?.current.x ?? pointer.x;
@@ -285,12 +297,12 @@ export function CoreSceneCanvas({
       vossRing.rotation.z = -t * 0.3;
 
       renderer.render(scene, camera);
-      raf = requestAnimationFrame(animate);
     };
     animate();
 
     return () => {
       disposed = true;
+      visObs.disconnect();
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);

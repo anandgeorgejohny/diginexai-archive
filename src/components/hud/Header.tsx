@@ -32,6 +32,22 @@ export function Header() {
     let raf = 0;
     let t = 0;
 
+    const drawStatic = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const bars = 6;
+      const barW = 2;
+      const gap = 2;
+      for (let i = 0; i < bars; i++) {
+        ctx.fillStyle = "rgba(173,138,255,0.4)";
+        ctx.fillRect(i * (barW + gap), canvas.height - 2, barW, 2);
+      }
+    };
+
+    if (!audioActive) {
+      drawStatic();
+      return;
+    }
+
     const draw = () => {
       t += 0.14;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -39,10 +55,8 @@ export function Header() {
       const barW = 2;
       const gap = 2;
       for (let i = 0; i < bars; i++) {
-        const h = !audioActive
-          ? 2
-          : 3 + Math.abs(Math.sin(t + i * 0.9)) * (canvas.height - 4);
-        ctx.fillStyle = !audioActive ? "rgba(173,138,255,0.4)" : "#AD8AFF";
+        const h = 3 + Math.abs(Math.sin(t + i * 0.9)) * (canvas.height - 4);
+        ctx.fillStyle = "#AD8AFF";
         ctx.fillRect(i * (barW + gap), canvas.height - h, barW, h);
       }
       raf = requestAnimationFrame(draw);

@@ -23,6 +23,8 @@
   --c-surface-ink-rgb: 26, 28, 38;
   --c-surface-card: rgba(26, 28, 38, 0.04);
   --c-surface-border: rgba(26, 28, 38, 0.14);
+  --font-display: "Space Grotesk", Arial, sans-serif;
+  --font-mono: "Roboto Mono", monospace;
 }
 
 [data-theme="dark"] {

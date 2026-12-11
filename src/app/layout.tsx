@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Roboto_Mono } from "next/font/google";
 import "./globals.css";
 import { OSProvider } from "@/components/os/OSProvider";
 import { BootOverlay } from "@/components/hud/BootOverlay";
@@ -13,18 +12,6 @@ import { GlitchOverlay } from "@/components/fx/GlitchOverlay";
 import { LensSemicircles } from "@/components/hud/CornerBrackets";
 import { assetPath } from "@/lib/asset-path";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["400", "500", "600", "700"],
-});
-
-const robotoMono = Roboto_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  weight: ["300", "400", "500", "700"],
-});
-
 export const metadata: Metadata = {
   title: "DiginexAI — Applied AI for Growth, Operations, and Trust",
   description:
@@ -37,11 +24,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${robotoMono.variable}`}
-    >
+    <html lang="en">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        />
         <link
           rel="icon"
           href={assetPath("/media/DiginexAI_Brand_Assets/favicon.ico")}
@@ -74,24 +68,11 @@ export default function RootLayout({
         <OSProvider>
           <BootOverlay />
           <LiquidBg />
-          {/* 1px Technical Grid Overlay & Drifting Glow Orbs */}
+          {/* 1px Technical Grid Overlay */}
           <div
             aria-hidden="true"
             className="tech-grid-overlay pointer-events-none fixed inset-0 z-[1]"
           />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 z-[1] overflow-hidden"
-          >
-            <div
-              className="orb-drift absolute -left-32 top-20 h-96 w-96 rounded-full bg-[#AD8AFF]/20"
-              style={{ filter: "blur(100px)" }}
-            />
-            <div
-              className="orb-drift absolute -right-24 bottom-24 h-80 w-80 rounded-full bg-[#00D4AA]/15"
-              style={{ filter: "blur(100px)", animationDelay: "-6s" }}
-            />
-          </div>
           <LensSemicircles />
           <GlitchOverlay />
           <Header />

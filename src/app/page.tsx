@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { CoreSceneCanvas } from "@/components/fx/CoreSceneCanvas";
+import { LazyVideo } from "@/components/fx/LazyVideo";
 import { CornerBrackets } from "@/components/hud/CornerBrackets";
 import { MagneticWrap, TiltCard } from "@/components/fx/MagneticButton";
 import { BottleneckRouter } from "@/components/commerce/BottleneckRouter";
@@ -78,14 +79,14 @@ export default function HomePage() {
 
   return (
     <div ref={heroRef} className="relative overflow-hidden">
-      {/* Mouse-reactive background blob.mp4 */}
+      {/* Mouse-reactive background blob.mp4 (deferred preload) */}
       <video
         ref={blobVideoRef}
         src={assetPath("/media/blob.mp4")}
         loop
         muted
         playsInline
-        preload="auto"
+        preload="none"
         aria-hidden="true"
         className={`pointer-events-none fixed inset-0 z-[1] h-full w-full object-cover transition-opacity duration-500 ${
           isDarkTheme ? "opacity-25 mix-blend-screen" : "opacity-15 mix-blend-multiply"
@@ -151,6 +152,11 @@ export default function HomePage() {
                 muted
                 playsInline
                 preload="auto"
+                onCanPlay={(e) => e.currentTarget.play().catch(() => {})}
+                onEnded={(e) => {
+                  e.currentTarget.currentTime = 0;
+                  e.currentTarget.play().catch(() => {});
+                }}
                 aria-label="DiginexAI hero showcase video"
                 className="h-full w-full object-cover"
               />
@@ -252,13 +258,8 @@ export default function HomePage() {
                 <article className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#1A1C26]/15 bg-white p-6 text-[#1A1C26] shadow-sm sm:p-8">
                   <div>
                     <div className="mb-5 overflow-hidden rounded-xl bg-white">
-                      <video
+                      <LazyVideo
                         src={assetPath(engineVideo)}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        preload="metadata"
                         aria-label={`${eng.label} visual`}
                         className="h-48 w-full bg-white object-contain"
                       />
@@ -368,13 +369,8 @@ export default function HomePage() {
               compounds instead of creating another disconnected tool.
             </p>
             <div className="mt-8 overflow-hidden rounded-2xl border border-white/15">
-              <video
+              <LazyVideo
                 src={assetPath("/videos/WorkFlow_LANDSCAPE 4sec.mp4")}
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="metadata"
                 aria-label="DiginexAI connected workflow animation"
                 className="aspect-video w-full object-cover"
               />
@@ -536,13 +532,8 @@ export default function HomePage() {
                 "radial-gradient(ellipse 84% 82% at 50% 50%, black 55%, transparent 100%)",
             }}
           >
-            <video
+            <LazyVideo
               src={assetPath("/videos/logo-glow-loop.mp4")}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
               aria-label="DiginexAI glowing logo loop"
               className="h-full w-full object-contain"
             />
