@@ -90,7 +90,7 @@ export function Header() {
               aria-hidden="true"
             />
             <span>
-              {isMuted ? "MUTE" : audioUnlocked ? "AUDIO ON" : "ENABLE AUDIO"}
+              {isMuted ? "MUTED" : "AUDIO ON"}
             </span>
           </button>
         </div>
