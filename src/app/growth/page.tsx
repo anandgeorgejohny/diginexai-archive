@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BeforeAfterWorkflow } from "@/components/commerce/BeforeAfterWorkflow";
 import { CASE_STUDIES } from "@/lib/diginex-data";
+import { assetPath } from "@/lib/asset-path";
 
 export default function GrowthPage() {
   const proof = CASE_STUDIES.filter((c) => c.engineSlug === "growth");
@@ -37,6 +38,13 @@ export default function GrowthPage() {
           >
             View relevant proof
           </Link>
+        </div>
+        <div className="mt-10 overflow-hidden rounded-2xl border border-current/15">
+          <img
+            src={assetPath("/media/image-gen-5(3).png")}
+            alt="DiginexAI Growth Engine digital architecture"
+            className="max-h-[420px] w-full object-cover"
+          />
         </div>
       </section>
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { WorkflowBuilder } from "@/components/commerce/WorkflowBuilder";
 import { BeforeAfterWorkflow } from "@/components/commerce/BeforeAfterWorkflow";
 import { CASE_STUDIES } from "@/lib/diginex-data";
+import { assetPath } from "@/lib/asset-path";
 
 export default function EngineeringPage() {
   const proof = CASE_STUDIES.filter((c) => c.engineSlug === "engineering");
@@ -64,7 +65,19 @@ export default function EngineeringPage() {
       </section>
 
       {/* 4. Interactive Workflow Builder */}
-      <section className="border-t border-current/15 pt-16">
+      <section className="space-y-8 border-t border-current/15 pt-16">
+        <div className="overflow-hidden rounded-2xl border border-current/15">
+          <video
+            src={assetPath("/videos/WorkFlow_LANDSCAPE 4sec.mp4")}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            aria-label="Automated operational workflow visual"
+            className="max-h-[380px] w-full object-cover"
+          />
+        </div>
         <WorkflowBuilder />
       </section>
 

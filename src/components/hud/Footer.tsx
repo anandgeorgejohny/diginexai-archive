@@ -2,6 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
+import { useOS } from "@/components/os/OSProvider";
+import { assetPath } from "@/lib/asset-path";
 
 const FOOTER_COLUMNS = [
   {
@@ -56,15 +58,22 @@ const FOOTER_COLUMNS = [
 ];
 
 export function Footer() {
+  const { isDarkTheme } = useOS();
+
   return (
     <footer className="relative z-20 border-t border-current/15 bg-[var(--c-surface-bg)] px-4 py-12 sm:px-8">
       <div className="mx-auto max-w-[1680px]">
         <div className="mb-10 flex flex-col justify-between gap-4 border-b border-current/10 pb-8 md:flex-row md:items-end">
           <div>
-            <div className="flex items-center gap-2 font-sans text-base font-bold tracking-[0.18em]">
-              <span className="inline-block h-2.5 w-2.5 rotate-45 bg-[#AD8AFF]" />
-              <span>DIGINEXAI</span>
-            </div>
+            <img
+              src={assetPath(
+                isDarkTheme
+                  ? "/media/DiginexAI_Brand_Assets/06_primary_logo_white.png"
+                  : "/media/DiginexAI_Brand_Assets/05_primary_logo_graphite.png"
+              )}
+              alt="DiginexAI"
+              className="h-8 w-auto object-contain"
+            />
             <p className="mt-3 max-w-2xl font-sans text-sm opacity-80">
               DiginexAI helps organisations grow the front end, automate the
               operational core, and govern critical decisions through connected

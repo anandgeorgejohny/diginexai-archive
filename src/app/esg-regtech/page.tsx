@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BeforeAfterWorkflow } from "@/components/commerce/BeforeAfterWorkflow";
 import { CASE_STUDIES } from "@/lib/diginex-data";
+import { assetPath } from "@/lib/asset-path";
 
 const DATA_JOURNEY = [
   "01 // Source",
@@ -43,6 +44,13 @@ export default function EsgRegtechPage() {
           >
             Trust & Governance Standards
           </Link>
+        </div>
+        <div className="mt-10 overflow-hidden rounded-2xl border border-current/15">
+          <img
+            src={assetPath("/media/image-gen-6(2).png")}
+            alt="DiginexAI ESG and RegTech intelligence visual"
+            className="max-h-[420px] w-full object-cover"
+          />
         </div>
       </section>
 

@@ -215,11 +215,30 @@ export default function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {ENGINES.map((eng) => (
-            <TiltCard key={eng.slug}>
-              <article className="glass-panel relative flex h-full flex-col justify-between rounded-2xl border border-current/15 p-6 sm:p-8">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
+          {ENGINES.map((eng) => {
+            const engineVideo =
+              eng.slug === "growth"
+                ? "/videos/ROBO_LAPTOP-WHITE_BG.mp4"
+                : eng.slug === "engineering"
+                  ? "/videos/ROBO_LOOKINGSIDES-WHITE_BG.mp4"
+                  : "/videos/ROBO_BALL-WHITE_BG.mp4";
+            return (
+              <TiltCard key={eng.slug}>
+                <article className="glass-panel relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-current/15 p-6 sm:p-8">
+                  <div>
+                    <div className="mb-5 overflow-hidden rounded-xl border border-current/10 bg-white">
+                      <video
+                        src={assetPath(engineVideo)}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="metadata"
+                        aria-label={`${eng.label} visual`}
+                        className="h-44 w-full object-cover"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
                     <span
                       className="folder-tab flex items-center gap-1.5 bg-current/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em]"
                       style={{ color: eng.accent }}
@@ -265,7 +284,8 @@ export default function HomePage() {
                 </div>
               </article>
             </TiltCard>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -322,6 +342,18 @@ export default function HomePage() {
               demand, deliver work, and protect trust—so every improvement
               compounds instead of creating another disconnected tool.
             </p>
+            <div className="mt-8 overflow-hidden rounded-2xl border border-white/15">
+              <video
+                src={assetPath("/videos/WorkFlow_LANDSCAPE 4sec.mp4")}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                aria-label="DiginexAI connected workflow animation"
+                className="aspect-video w-full object-cover"
+              />
+            </div>
           </div>
 
           <div className="lg:col-span-6">

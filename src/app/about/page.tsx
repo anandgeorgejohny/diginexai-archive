@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { assetPath } from "@/lib/asset-path";
 
 export default function AboutPage() {
   return (
@@ -15,6 +16,18 @@ export default function AboutPage() {
           operational core, and govern critical decisions through connected
           AI-powered systems.
         </p>
+        <div className="mt-8 overflow-hidden rounded-2xl border border-current/15 bg-white">
+          <video
+            src={assetPath("/videos/ROBO_DRDOOM-WHITE_BG.mp4")}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            aria-label="DiginexAI systems visual"
+            className="max-h-[340px] w-full object-contain"
+          />
+        </div>
       </section>
 
       <section className="grid gap-6 border-t border-current/15 pt-10 sm:grid-cols-3">

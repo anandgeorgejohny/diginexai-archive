@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useOS } from "@/components/os/OSProvider";
 import { HeaderCompass } from "./HeaderCompass";
+import { assetPath } from "@/lib/asset-path";
 
 const NAV_ITEMS = [
   { href: "/growth", label: "Growth Engine" },
@@ -17,7 +18,7 @@ const NAV_ITEMS = [
 
 export function Header() {
   const pathname = usePathname();
-  const { isMuted, audioUnlocked, toggleMute, setDrawerOpen, rebootOS } = useOS();
+  const { isMuted, audioUnlocked, toggleMute, setDrawerOpen, rebootOS, isDarkTheme } = useOS();
   const eqCanvasRef = useRef<HTMLCanvasElement>(null);
 
   const audioActive = !isMuted && audioUnlocked;
@@ -65,8 +66,15 @@ export function Header() {
             href="/"
             className="flex items-center gap-2 font-sans text-sm font-bold tracking-[0.18em] sm:text-base"
           >
-            <span className="inline-block h-2.5 w-2.5 rotate-45 bg-[#AD8AFF]" />
-            <span>DIGINEXAI</span>
+            <img
+              src={assetPath(
+                isDarkTheme
+                  ? "/media/DiginexAI_Brand_Assets/06_primary_logo_white.png"
+                  : "/media/DiginexAI_Brand_Assets/05_primary_logo_graphite.png"
+              )}
+              alt="DiginexAI"
+              className="h-7 w-auto object-contain sm:h-8"
+            />
           </Link>
 
           <button

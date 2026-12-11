@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CapabilityLayerMap } from "@/components/commerce/CapabilityLayerMap";
 import { OPERATING_MODEL_LAYERS } from "@/lib/diginex-data";
+import { assetPath } from "@/lib/asset-path";
 
 export default function OperatingModelPage() {
   return (
@@ -19,6 +20,19 @@ export default function OperatingModelPage() {
           Build, and Trust engines.
         </p>
       </section>
+
+      <div className="overflow-hidden rounded-2xl border border-current/15">
+        <video
+          src={assetPath("/videos/Video chip_loop-LIKE INTRO - 40S.mp4")}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          aria-label="DiginexAI connected architecture loop"
+          className="max-h-[380px] w-full object-cover"
+        />
+      </div>
 
       <CapabilityLayerMap />
 
