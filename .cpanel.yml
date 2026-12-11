@@ -3,4 +3,4 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/digicski/public_html/
     - /bin/rm -rf $DEPLOYPATH*
-    - /bin/cp -R * $DEPLOYPATH
+    - /bin/cp -R cpanel-dist/* $DEPLOYPATH

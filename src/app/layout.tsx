@@ -8,7 +8,7 @@ import { Footer } from "@/components/hud/Footer";
 import { SiteDrawer } from "@/components/hud/SiteDrawer";
 import { FpsOverlay } from "@/components/hud/FpsOverlay";
 import { ThemePrismButton } from "@/components/hud/ThemePrismButton";
-import { ParticleTerrainBackground } from "@/components/fx/ParticleTerrainBackground";
+import { LiquidBg } from "@/components/fx/LiquidBg";
 import { GlitchOverlay } from "@/components/fx/GlitchOverlay";
 import { LensSemicircles } from "@/components/hud/CornerBrackets";
 import { assetPath } from "@/lib/asset-path";
@@ -73,8 +73,8 @@ export default function RootLayout({
         </a>
         <OSProvider>
           <BootOverlay />
-          <ParticleTerrainBackground />
-          {/* 1px Technical Grid Overlay */}
+          <LiquidBg />
+          {/* 1px Technical Grid Overlay & Drifting Glow Orbs */}
           <div
             aria-hidden="true"
             className="tech-grid-overlay pointer-events-none fixed inset-0 z-[1]"
