@@ -313,11 +313,30 @@ export function OSProvider({ children }: { children: React.ReactNode }) {
     };
   }, [phase, isMuted, audioUnlocked, unlockAudio]);
 
+  // Attempt to unlock AudioContext immediately if browser autoplay policy permits
   useEffect(() => {
+    if (isMutedRef.current) return;
+    startAmbientAudio();
+    const ctx = audioCtxRef.current;
+    if (ctx) {
+      if (ctx.state === "running") {
+        audioUnlockedRef.current = true;
+        setAudioUnlocked(true);
+      } else {
+        ctx.resume()
+          .then(() => {
+            if (ctx.state === "running") {
+              audioUnlockedRef.current = true;
+              setAudioUnlocked(true);
+            }
+          })
+          .catch(() => {});
+      }
+    }
     return () => {
       audioCtxRef.current?.close().catch(() => {});
     };
-  }, []);
+  }, [startAmbientAudio]);
 
   return (
     <OSContext.Provider

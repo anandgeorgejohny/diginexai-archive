@@ -78,6 +78,26 @@ export function BootOverlay() {
     };
   }, [phase, finishBoot]);
 
+  // Automatically unmute video + OS audio on any keypress or pointerdown if browser blocked autoplay
+  useEffect(() => {
+    if (phase !== "BOOTING" || !videoMuted || !blockedByPolicy) return;
+
+    const handleGesture = () => {
+      const video = videoRef.current;
+      if (video) {
+        video.muted = false;
+        video.volume = 1;
+        if (video.paused) video.play().catch(() => {});
+      }
+      setVideoMuted(false);
+      setBlockedByPolicy(false);
+      setAudioMuted(false);
+    };
+
+    window.addEventListener("keydown", handleGesture, { once: true });
+    return () => window.removeEventListener("keydown", handleGesture);
+  }, [phase, videoMuted, blockedByPolicy, setAudioMuted]);
+
   if (phase !== "BOOTING") return null;
 
   const enableVideoAudio = () => {
