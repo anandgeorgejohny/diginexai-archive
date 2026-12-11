@@ -5,9 +5,10 @@ import { useOS } from "@/components/os/OSProvider";
 
 export function LiquidBg() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { isDarkTheme } = useOS();
+  const { isDarkTheme, phase } = useOS();
 
   useEffect(() => {
+    if (phase === "BOOTING") return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -53,7 +54,7 @@ export function LiquidBg() {
 
     raf = requestAnimationFrame(render);
     return () => cancelAnimationFrame(raf);
-  }, [isDarkTheme]);
+  }, [isDarkTheme, phase]);
 
   return (
     <div

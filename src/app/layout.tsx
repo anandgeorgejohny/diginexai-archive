@@ -44,19 +44,6 @@ export default function RootLayout({
           rel="apple-touch-icon"
           href={assetPath("/media/DiginexAI_Brand_Assets/favicon-180.png")}
         />
-        <link
-          rel="preload"
-          href={assetPath("/draco/gltf/draco_decoder.wasm")}
-          as="fetch"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href={assetPath("/models/device-13-opt.glb")}
-          as="fetch"
-          crossOrigin="anonymous"
-          fetchPriority="high"
-        />
       </head>
       <body>
         <a

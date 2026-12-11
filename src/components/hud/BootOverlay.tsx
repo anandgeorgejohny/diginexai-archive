@@ -160,8 +160,17 @@ export function BootOverlay() {
         ref={videoRef}
         src={assetPath("/media/DGNI_INTRO_final.mp4")}
         playsInline
+        disablePictureInPicture
         preload="auto"
         onPlaying={() => setIsBuffering(false)}
+        onWaiting={() => setIsBuffering(true)}
+        onCanPlay={() => {
+          setIsBuffering(false);
+          const v = videoRef.current;
+          if (v && v.paused && !v.ended) {
+            v.play().catch(() => {});
+          }
+        }}
         onEnded={finishBoot}
         onError={finishBoot}
         className="h-full w-full object-cover"

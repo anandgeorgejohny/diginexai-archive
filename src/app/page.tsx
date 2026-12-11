@@ -29,7 +29,7 @@ const MARQUEE_ITEMS = [
 export default function HomePage() {
   const heroRef = useRef<HTMLDivElement>(null);
   const blobVideoRef = useRef<HTMLVideoElement>(null);
-  const { activeScene, changeScene, isDarkTheme } = useOS();
+  const { activeScene, changeScene, isDarkTheme, phase } = useOS();
 
   // Play blob.mp4 in the background when the mouse moves, pause gently on idle
   useEffect(() => {
@@ -145,21 +145,23 @@ export default function HomePage() {
                   "radial-gradient(ellipse 84% 80% at 50% 50%, black 52%, transparent 100%)",
               }}
             >
-              <video
-                src={assetPath("/videos/gemini_generated_video_fbc0570e.mp4")}
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="auto"
-                onCanPlay={(e) => e.currentTarget.play().catch(() => {})}
-                onEnded={(e) => {
-                  e.currentTarget.currentTime = 0;
-                  e.currentTarget.play().catch(() => {});
-                }}
-                aria-label="DiginexAI hero showcase video"
-                className="h-full w-full object-cover"
-              />
+              {phase === "READY" && (
+                <video
+                  src={assetPath("/videos/gemini_generated_video_fbc0570e.mp4")}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="auto"
+                  onCanPlay={(e) => e.currentTarget.play().catch(() => {})}
+                  onEnded={(e) => {
+                    e.currentTarget.currentTime = 0;
+                    e.currentTarget.play().catch(() => {});
+                  }}
+                  aria-label="DiginexAI hero showcase video"
+                  className="h-full w-full object-cover"
+                />
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
@@ -241,7 +243,9 @@ export default function HomePage() {
             <div className="pointer-events-none absolute bottom-4 right-4 z-10 font-mono text-[10px] uppercase tracking-[0.2em] opacity-60">
               INTERACTIVE 3D MODEL
             </div>
-            <CoreSceneCanvas dark={isDarkTheme} sceneId={activeScene} />
+            {phase === "READY" && (
+              <CoreSceneCanvas dark={isDarkTheme} sceneId={activeScene} />
+            )}
           </div>
         </div>
 
