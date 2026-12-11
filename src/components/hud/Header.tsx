@@ -14,8 +14,10 @@ const NAV_ITEMS = [
 
 export function Header() {
   const pathname = usePathname();
-  const { isMuted, toggleMute, setDrawerOpen, rebootOS } = useOS();
+  const { isMuted, audioUnlocked, toggleMute, setDrawerOpen, rebootOS } =
+    useOS();
   const eqCanvasRef = useRef<HTMLCanvasElement>(null);
+  const audioActive = !isMuted && audioUnlocked;
 
   useEffect(() => {
     const canvas = eqCanvasRef.current;
@@ -33,17 +35,17 @@ export function Header() {
       const barW = 2;
       const gap = 2;
       for (let i = 0; i < bars; i++) {
-        const h = isMuted
+        const h = !audioActive
           ? 2
           : 3 + Math.abs(Math.sin(t + i * 0.9)) * (canvas.height - 4);
-        ctx.fillStyle = isMuted ? "rgba(173,138,255,0.4)" : "#AD8AFF";
+        ctx.fillStyle = !audioActive ? "rgba(173,138,255,0.4)" : "#AD8AFF";
         ctx.fillRect(i * (barW + gap), canvas.height - h, barW, h);
       }
       raf = requestAnimationFrame(draw);
     };
     draw();
     return () => cancelAnimationFrame(raf);
-  }, [isMuted]);
+  }, [audioActive]);
 
   return (
     <header className="fixed left-0 right-0 top-0 z-30 border-b border-current/10 bg-[var(--c-surface-bg)]/80 backdrop-blur-md transition-colors duration-300">
@@ -66,9 +68,20 @@ export function Header() {
 
           <button
             type="button"
+            data-audio-toggle="true"
             onClick={toggleMute}
-            aria-label={isMuted ? "Unmute ambient audio" : "Mute ambient audio"}
-            className="flex items-center gap-2 rounded-none border border-current/15 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors hover:border-[#AD8AFF] hover:text-[#AD8AFF]"
+            aria-label={
+              audioActive
+                ? "Mute ambient audio"
+                : !isMuted
+                  ? "Enable ambient audio"
+                  : "Unmute ambient audio"
+            }
+            className={`flex items-center gap-2 rounded-none border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors hover:border-[#AD8AFF] hover:text-[#AD8AFF] ${
+              !isMuted && !audioUnlocked
+                ? "border-[#AD8AFF]/70 text-[#AD8AFF]"
+                : "border-current/15"
+            }`}
           >
             <canvas
               ref={eqCanvasRef}
@@ -76,7 +89,9 @@ export function Header() {
               height={12}
               aria-hidden="true"
             />
-            <span>{isMuted ? "MUTE" : "AUDIO ON"}</span>
+            <span>
+              {isMuted ? "MUTE" : audioUnlocked ? "AUDIO ON" : "ENABLE AUDIO"}
+            </span>
           </button>
         </div>
 
